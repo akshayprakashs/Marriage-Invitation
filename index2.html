@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshay Prakash S &amp; Neeraja S — Wedding Reception Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #0b0b0d;
+      --gold: #d4af37;
+      --gold-soft: #f3e5ab;
+      --text-light: #f5f2eb;
+      --text-muted: #c2bcb0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Tap-to-Open Landing Page Overlay */
+    #landing-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 100;
+      background: radial-gradient(circle at center, #141310 0%, #0b0b0d 72%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #landing-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .tap-btn {
+      margin-top: 22px;
+      padding: 12px 28px;
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    /* Gold Particles Background */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Scroll-triggered Dancing Couple Silhouette Background (Centered) */
+    .couple-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(300px, 56vw);
+      z-index: 1;
+      opacity: 0.18;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition: transform 0.1s ease-out, opacity 0.2s ease-out;
+    }
+
+    .couple-bg svg {
+      width: 100%;
+      height: auto;
+      fill: var(--gold);
+      display: block;
+    }
+
+    /* Music Toggle Button */
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      padding: 8px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      background: rgba(11, 11, 13, 0.78);
+      color: var(--gold-soft);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+      text-align: center;
+    }
+
+    section {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 56px 0;
+      opacity: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .formal-intro {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.38rem);
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      letter-spacing: 0.02em;
+    }
+
+    h1.names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 7vw, 4.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .amp {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.65em;
+      margin: 6px 0;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 26px auto;
+    }
+
+    p.lead {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.18rem, 2.7vw, 1.48rem);
+      color: var(--text-light);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: clamp(12px, 3.5vw, 28px);
+      margin-top: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .time-box {
+      min-width: 74px;
+      padding: 14px 10px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 6px;
+      background: rgba(15, 15, 18, 0.75);
+      backdrop-filter: blur(4px);
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+
+    .time-box small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Event Card */
+    .card {
+      width: 100%;
+      max-width: 640px;
+      padding: 40px 28px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 8px;
+      background: rgba(14, 14, 17, 0.82);
+      backdrop-filter: blur(6px);
+      margin-top: 16px;
+    }
+
+    .card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 400;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    .card strong {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 12px 26px;
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .map-link:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .scroll-hint {
+      margin-top: 40px;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 32px 20px 60px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tap-to-Open Landing Page -->
+  <div id="landing-overlay">
+    <div class="eyebrow">Wedding Reception Invitation</div>
+    <h1 class="names" style="font-size: clamp(2.1rem, 6vw, 3.8rem);">
+      Akshay Prakash S
+      <span class="amp">&amp;</span>
+      Neeraja S
+    </h1>
+    <div class="tap-btn">Tap to Open Invitation</div>
+  </div>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <button type="button" class="music-btn" id="musicBtn">Music: Off</button>
+
+  <!-- Scroll-Triggered Dancing Couple Silhouette -->
+  <div class="couple-bg" id="coupleBg" aria-hidden="true">
+    <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Groom -->
+      <circle cx="88" cy="46" r="14" />
+      <path d="M88 64 C70 66 58 84 56 108 L54 148 L72 150 L74 228 L88 228 L92 156 L98 228 L112 228 L110 148 L118 118 L142 98 L134 86 L108 100 C104 78 98 66 88 64 Z" />
+      <!-- Bride -->
+      <circle cx="136" cy="58" r="13" />
+      <path d="M136 74 C124 76 116 90 114 110 L96 98 L90 108 L112 128 C102 162 84 198 76 234 L182 234 C172 198 158 164 150 128 L168 96 L158 88 L142 108 C142 90 140 76 136 74 Z" />
+    </svg>
+  </div>
+
+  <main>
+    <!-- Hero / Formal Invitation Section -->
+    <section id="hero">
+      <div class="eyebrow">Wedding Reception Invitation</div>
+      <p class="formal-intro">
+        We request the honor of your presence at the wedding reception of
+      </p>
+      <h1 class="names">
+        Akshay Prakash S
+        <span class="amp">&amp;</span>
+        Neeraja S
+      </h1>
+      <div class="divider"></div>
+      <p class="lead">
+        Please join us in celebrating their union and sharing in the joy of this special evening. Your presence will be greatly appreciated.
+      </p>
+      <div class="scroll-hint">Scroll Down for Event Details</div>
+    </section>
+
+    <!-- Venue & Time Details -->
+    <section id="details">
+      <div class="eyebrow">When &amp; Where</div>
+      <div class="card">
+        <h2>Reception Details</h2>
+        <div class="divider"></div>
+        <p>
+          <strong>Monday, February 22, 2027</strong><br />
+          5:00 PM Onwards
+        </p>
+        <p style="margin-top: 16px;">
+          <strong>Regal Avenue Convention Center</strong><br />
+          Chelannur 9/2, Kozhikode, Kerala
+        </p>
+        <p style="margin-top: 20px; font-style: italic; color: var(--gold-soft);">
+          We look forward to welcoming you and celebrating together.
+        </p>
+        <a
+          class="map-link"
+          href="https://www.google.com/maps/search/?api=1&query=Regal+Avenue+Convention+Center+Chelannur"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Location
+        </a>
+      </div>
+    </section>
+
+    <!-- Countdown at the Bottom -->
+    <section id="countdown-section" style="min-height: auto; padding: 36px 0 40px;">
+      <div class="eyebrow">Countdown to the Celebration</div>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">--</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">--</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">--</span><small>Mins</small></div>
+        <div class="time-box"><span id="seconds">--</span><small>Secs</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Akshay Prakash S &amp; Neeraja S &middot; February 22, 2027
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Gold Particles Animation
+      var canvas = document.getElementById('particles-canvas');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var particles = [];
+
+        function resizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (var i = 0; i < 70; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 0.8,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: -Math.random() * 0.45 - 0.12,
+            alpha: Math.random() * 0.6 + 0.25
+          });
+        }
+
+        function animateParticles() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var j = 0; j < particles.length; j++) {
+            var p = particles[j];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) {
+              p.y = canvas.height + 10;
+              p.x = Math.random() * canvas.width;
+            }
+            if (p.x < -10) p.x = canvas.width + 10;
+            if (p.x > canvas.width + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(212, 175, 55, ' + p.alpha + ')';
+            ctx.fill();
+          }
+          window.requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+      }
+
+      // 2. Countdown Timer to Monday, Feb 22, 2027 5:00 PM IST
+      var targetTime = new Date('2027-02-22T17:00:00+05:30').getTime();
+
+      function pad(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function updateCountdown() {
+        var now = new Date().getTime();
+        var diff = Math.max(0, targetTime - now);
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var minutes = Math.floor((diff % 3600000) / 60000);
+        var seconds = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById('days').textContent = pad(days);
+        document.getElementById('hours').textContent = pad(hours);
+        document.getElementById('minutes').textContent = pad(minutes);
+        document.getElementById('seconds').textContent = pad(seconds);
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      // 3. Centered Scroll-Triggered Dancing Couple Animation
+      var coupleBg = document.getElementById('coupleBg');
+      function updateCouple() {
+        if (!coupleBg) return;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+        var swayX = Math.sin(progress * Math.PI * 6) * 28;
+        var tilt = Math.sin(progress * Math.PI * 6) * 7;
+        var liftY = Math.cos(progress * Math.PI * 12) * -10;
+        var scale = 1 + progress * 0.16;
+
+        coupleBg.style.transform =
+          'translate(calc(-50% + ' + swayX + 'px), calc(-50% + ' + liftY + 'px)) rotate(' + tilt + 'deg) scale(' + scale + ')';
+        coupleBg.style.opacity = String(0.16 + progress * 0.14);
+      }
+      window.addEventListener('scroll', updateCouple, { passive: true });
+      updateCouple();
+
+      // 4. Modern Romantic Background Music (Warm Felt-Piano Chords + Soft Melody)
+      var musicBtn = document.getElementById('musicBtn');
+      var audioCtx = null;
+      var musicTimer = null;
+      var isPlaying = false;
+      var step = 0;
+
+      // Romantic modern progression: Cmaj7 -> Am7 -> Fmaj7 -> G6
+      var chords = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [196.00, 246.94, 293.66, 329.63]  // G6
+      ];
+
+      // Gentle sparkling melody notes played over each chord
+      var melodyNotes = [
+        523.25, 659.25, 587.33, 493.88,
+        523.25, 440.00, 392.00, 523.25,
+        440.00, 523.25, 659.25, 587.33,
+        493.88, 587.33, 659.25, 523.25
+      ];
+
+      function playWarmTone(freq, startOffset, dur, peakGain, wave) {
+        if (!audioCtx || !isPlaying) return;
+        var now = audioCtx.currentTime + startOffset;
+        var osc = audioCtx.createOscillator();
+        var filter = audioCtx.createBiquadFilter();
+        var env = audioCtx.createGain();
+
+        osc.type = wave || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.exponentialRampToValueAtTime(peakGain, now + 0.12);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
+
+      function playRomanticStep() {
+        if (!isPlaying) return;
+
+        // Play warm chord pad every 4 steps
+        if (step % 4 === 0) {
+          var chordIdx = Math.floor(step / 4) % chords.length;
+          var chord = chords[chordIdx];
+          for (var c = 0; c < chord.length; c++) {
+            playWarmTone(chord[c], c * 0.06, 3.8, 0.024, 'triangle');
+          }
+        }
+
+        // Play soft romantic melody note
+        var mFreq = melodyNotes[step % melodyNotes.length];
+        playWarmTone(mFreq, 0, 1.5, 0.042, 'sine');
+
+        step++;
+        musicTimer = window.setTimeout(playRomanticStep, 920);
+      }
+
+      function startMusic() {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (isPlaying) return;
+        isPlaying = true;
+        musicBtn.textContent = 'Music: On';
+        playRomanticStep();
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        musicBtn.textContent = 'Music: Off';
+        if (musicTimer) {
+          window.clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (isPlaying) stopMusic();
+          else startMusic();
+        });
+      }
+
+      // 5. Landing Page Tap Handler
+      var landing = document.getElementById('landing-overlay');
+      if (landing) {
+        landing.addEventListener('click', function () {
+          landing.classList.add('hidden');
+          startMusic();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
